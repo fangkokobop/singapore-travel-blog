@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Singapore City Escape</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* ===== ANIMATED BACKGROUND ===== */
+body {
+    margin: 0;
+    font-family: "Georgia", serif;
+    background: linear-gradient(-45deg, #cdb4db, #a2d2ff, #caffbf, #ffd6a5);
+    background-size: 400% 400%;
+    animation: bgMove 15s ease infinite;
+    color: #333;
+}
+
+@keyframes bgMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ===== HERO ===== */
+.hero {
+    height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+}
+
+.hero h1 {
+    font-size: 60px;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    font-size: 20px;
+    margin-bottom: 30px;
+}
+
+.play-btn {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: white;
+    font-size: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    animation: pulse 1.8s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+/* ===== FLOATING CIRCLES ===== */
+.floating-circle {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.35;
+    filter: blur(2px);
+    animation: floatCircle 10s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.circle-1 {
+    width: 240px;
+    height: 240px;
+    background: #cdb4db;
+    top: 18%;
+    left: 10%;
+}
+
+.circle-2 {
+    width: 180px;
+    height: 180px;
+    background: #a2d2ff;
+    top: 55%;
+    right: 12%;
+    animation-delay: 3s;
+}
+
+.circle-3 {
+    width: 140px;
+    height: 140px;
+    background: #caffbf;
+    bottom: 18%;
+    left: 45%;
+    animation-delay: 6s;
+}
+
+@keyframes floatCircle {
+    0%, 100% {
+        transform: translateY(0) translateX(0);
+    }
+    50% {
+        transform: translateY(-30px) translateX(12px);
+    }
+}
+
+/* ===== CONTAINER ===== */
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 80px 20px;
+}
+
+/* ===== MAGAZINE ===== */
+.magazine {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 70px;
+    column-rule: 2px dashed rgba(120,120,255,0.4);
+}
+
+/* ===== CARD ===== */
+.article {
+    background: rgba(255,255,255,0.92);
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+    transform: translateY(40px);
+    opacity: 0;
+    transition: 0.8s ease;
+}
+
+.article.show {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.article:hover {
+    transform: translateY(-10px) rotate(-0.3deg);
+}
+
+.article img {
+    width: 100%;
+    height: 360px;
+    object-fit: cover;
+    object-position: center;
+}
+
+.article-content {
+    padding: 46px;
+    font-size: 18px;
+    line-height: 2;
+    text-align: justify;
+}
+
+/* ===== SECTION TITLE ===== */
+.section-title {
+    font-variant: small-caps;
+    letter-spacing: 3px;
+    font-size: 14px;
+    color: #6a5acd;
+    margin-bottom: 20px;
+}
+
+/* ===== DROP CAP ===== */
+.article-content p:first-of-type::first-letter {
+    font-size: 70px;
+    font-weight: bold;
+    float: left;
+    line-height: 0.8;
+    padding-right: 12px;
+    color: #6a5acd;
+}
+
+/* ===== PRESENT CONTINUOUS ===== */
+.pc {
+    border-bottom: 2px dashed #6a5acd;
+}
+
+/* ===== FULL WIDTH ===== */
+.full {
+    grid-column: span 2;
+}
+
+/* ===== FOOTER ===== */
+footer {
+    background: rgba(255,255,255,0.9);
+    padding: 40px;
+    text-align: center;
+    font-size: 15px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+    .magazine {
+        grid-template-columns: 1fr;
+        column-rule: none;
+    }
+    .floating-circle {
+        display: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<section class="hero">
+    <div class="floating-circle circle-1"></div>
+    <div class="floating-circle circle-2"></div>
+    <div class="floating-circle circle-3"></div>
+
+    <div>
+        <h1>My Singapore City Escape 🇸🇬</h1>
+        <p>Interactive Travel Magazine</p>
+        <div class="play-btn" onclick="startExperience()">▶</div>
+    </div>
+</section>
+
+<audio id="bgm" src="bgm.mp3" loop></audio>
+
+<div class="container" id="content">
+<div class="magazine">
+
+<div class="article">
+<img src="bugis.jpg">
+<div class="article-content">
+<div class="section-title">EDITOR’S NOTE</div>
+<p>Hello everyone, welcome back to my vlog.</p>
+
+<p class="pc">I am traveling in Singapore this week, and this city is already impressing me in many ways.</p>
+
+<p>This trip is special because it allows me to experience a different culture and lifestyle.</p>
+
+<p class="pc">Right now, I am staying near Bugis, which is one of the most vibrant areas in the city.</p>
+
+<p class="pc">I am strolling through the streets, taking photos, and enjoying the lively atmosphere around me.</p>
+
+<p>Singapore is a city that perfectly blends modern life with tradition.</p>
+
+</div>
+</div>
+
+<div class="article">
+<img src="universal1.jpg">
+<div class="article-content">
+<p>Yesterday, I visited Universal Studios Singapore, and it was an unforgettable experience.</p>
+
+<p>I enjoyed many thrilling rides and watched entertaining shows throughout the day.</p>
+
+<p class="pc">Today, I am walking around the park and feeling excited by the energy of the place.</p>
+
+<p class="pc">I am trying different rides and laughing with people around me.</p>
+
+<p>The park always feels lively, no matter what time of day it is.</p>
+
+</div>
+</div>
+
+<div class="article">
+<img src="aquarium.jpg">
+<div class="article-content">
+<div class="section-title">UNDERWATER WORLD</div>
+<p class="pc">Today, I am visiting the aquarium, and the atmosphere feels calm and relaxing.</p>
+
+<p class="pc">I am watching colorful fish, stingrays, and sharks swimming gracefully in the water.</p>
+
+<p>The aquarium is a perfect place to slow down and enjoy the beauty of marine life.</p>
+
+<p class="pc">I am learning new things while walking through the underwater tunnel.</p>
+
+</div>
+</div>
+
+<div class="article">
+<img src="food.jpg">
+<div class="article-content">
+<div class="section-title">FOOD & FLAVOR</div>
+<p>Food is one of the highlights of this trip.</p>
+
+<p class="pc">In the evening, I am enjoying Singapore’s famous chicken rice at a local restaurant.</p>
+
+<p>The chicken is tender, the rice is fragrant, and the sauce tastes amazing.</p>
+
+<p class="pc">I am tasting every bite slowly and appreciating the simple flavors.</p>
+
+</div>
+</div>
+
+<div class="article full">
+    <img src="A1.jpg">
+<div class="article-content">
+<div class="section-title">CLOSING THOUGHTS</div>
+<p class="pc">As the day comes to an end, I am feeling pleasantly tired and truly grateful.</p>
+
+<p>This trip gives me many beautiful memories that I will always remember.</p>
+
+<p class="pc">I am reflecting on my journey and thinking about everything I have learned.</p>
+
+</div>
+</div>
+
+</div>
+</div>
+
+<footer>
+<strong>Miss Khemjira Chanrangkan</strong> | 056750405214-1 | No.5  
+<br>English Assignment – Travel Blog
+</footer>
+
+<script>
+function startExperience() {
+    const audio = document.getElementById("bgm");
+    audio.volume = 0;
+    audio.play();
+
+    let vol = 0;
+    const fade = setInterval(() => {
+        if (vol < 1) {
+            vol += 0.02;
+            audio.volume = vol;
+        } else {
+            clearInterval(fade);
+        }
+    }, 100);
+
+    document.getElementById("content").scrollIntoView({ behavior: "smooth" });
+}
+
+const cards = document.querySelectorAll('.article');
+window.addEventListener('scroll', () => {
+    const trigger = window.innerHeight * 0.85;
+    cards.forEach(card => {
+        if (card.getBoundingClientRect().top < trigger) {
+            card.classList.add('show');
+        }
+    });
+});
+</script>
+
+</body>
+</html>
